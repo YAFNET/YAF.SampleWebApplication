@@ -22,7 +22,8 @@
                                  CssClass="form-control" />
                     <div class="invalid-feedback">
                         <YAF:LocalizedLabel runat="server" 
-                                            LocalizedTag="MSG_NAME_BOARD" />
+                                            LocalizedTag="MSG_NAME_BOARD"
+                                            LocalizedPage="ADMIN_EDITBOARD" />
                     </div>
                 </div>
                 <div class="mb-3 col-md-6">
@@ -126,6 +127,17 @@
             </div>
             <div class="row">
                 <div class="mb-3 col-md-6">
+                    <YAF:HelpLabel ID="HelpLabelMedalMail" runat="server"
+                                   AssociatedControlID="EmailUserOnMedalAward"
+                                   LocalizedTag="BOARD_EMAIL_MEDAL"
+                                   LocalizedPage="ADMIN_BOARDSETTINGS"/>
+                    <div class="form-check form-switch">
+                        <asp:CheckBox ID="EmailUserOnMedalAward" runat="server" Text="&nbsp;"></asp:CheckBox>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="mb-3 col-md-6">
                     <YAF:HelpLabel ID="LocalizedLabel15" runat="server"
                                    AssociatedControlID="AllowDigestEmail"
                                    LocalizedTag="BOARD_ALLOW_DIGEST"
@@ -150,7 +162,7 @@
                                    AssociatedControlID="DigestSendEveryXHours"
                                    LocalizedTag="BOARD_DIGEST_HOURS"
                                    LocalizedPage="ADMIN_BOARDSETTINGS"/>
-                    <asp:TextBox ID="DigestSendEveryXHours" runat="server" TextMode="Number" CssClass="form-control"></asp:TextBox>
+                    <asp:TextBox ID="DigestSendEveryXHours" runat="server" TextMode="Number" min="1" CssClass="form-control"></asp:TextBox>
                 </div>
             </div>
             <div class="mb-3">
