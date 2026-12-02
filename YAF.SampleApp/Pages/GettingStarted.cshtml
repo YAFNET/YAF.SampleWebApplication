@@ -35,6 +35,7 @@
                     <a class="nav-link" asp-page="/GettingStarted" asp-fragment="your-pages">The forum in your pages</a>
                     <a class="nav-link" asp-page="/GettingStarted" asp-fragment="customize">Layout and themes</a>
                     <a class="nav-link" asp-page="/GettingStarted" asp-fragment="databases">Other databases</a>
+                    <a class="nav-link" asp-page="/GettingStarted" asp-fragment="single-sign-on">Single sign-on</a>
                     <a class="nav-link" asp-page="/GettingStarted" asp-fragment="next">Next steps</a>
                 </nav>
             </div>
@@ -159,6 +160,10 @@ dotnet run</code></pre>
                             <tr>
                                 <td><code>Pages/Counter.razor</code>, <code>Pages/CounterPage.cshtml</code></td>
                                 <td>Blazor Server components next to the forum.</td>
+                            </tr>
+                            <tr>
+                                <td><code>SingleSignOn/</code></td>
+                                <td>Optional login with an OpenID Connect provider instead of the forum login, see <a asp-page="/GettingStarted" asp-fragment="single-sign-on">Single sign-on</a>.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -376,6 +381,73 @@ else
                             </tr>
                         </tbody>
                     </table>
+                </div>
+            </section>
+
+            <section id="single-sign-on" class="mb-5">
+                <h2 class="h3 mb-3">Single sign-on</h2>
+                <p>
+                    The application can sign the users in itself, e.g. with an OpenID Connect provider (Keycloak, Entra ID,
+                    Auth0, Duende IdentityServer...). The forum then has no login box, registration and password pages of its
+                    own: its login and register links go to the login of the application, and the first login of a user
+                    creates the account and the forum user. The code is in <code>SingleSignOn/SingleSignOnExtensions.cs</code>,
+                    turn it on in <code>appsettings.json</code>:
+                </p>
+                <div class="site-code">
+                    <div class="site-code-title">@Html.Icon("file-code") appsettings.json</div>
+<pre><code>"OpenIdConnect": {
+  "Enabled": true,
+  "DisplayName": "Duende demo",
+  "Authority": "https://demo.duendesoftware.com",
+  "ClientId": "interactive.confidential",
+  "ClientSecret": "",               // user secrets or OpenIdConnect__ClientSecret
+  "LinkAccountsByVerifiedEmail": true
+}</code></pre>
+                </div>
+                <p>
+                    Register <code>https://&lt;your site&gt;/signin-oidc</code> as redirect URI at the provider. The provider must
+                    send the e-mail address of the user (scope <code>email</code>), the forum needs it for the account. To try
+                    it, the values above use the public demo server of Duende (secret <code>secret</code>, users
+                    <code>alice</code>/<code>alice</code> and <code>bob</code>/<code>bob</code>); install the forum with the
+                    admin e-mail <code>AliceSmith@@email.com</code> and alice signs in as the admin.
+                </p>
+                <div class="site-code">
+                    <div class="site-code-title">@Html.Icon("file-code") Program.cs</div>
+<pre><code>// ASP.NET Core Identity on the forum user types, the OpenID Connect login
+// and BoardConfiguration HostManagesAccounts (no own login of the forum)
+var singleSignOn = builder.AddSingleSignOn();
+
+builder.Services.AddYafCore(builder.Configuration, "/Forums", useHostIdentity: singleSignOn);
+...
+app.RegisterAutofac();
+
+if (singleSignOn)
+{
+    // the login and register pages of the forum start the login at the provider
+    app.UseSingleSignOnRedirects();
+}
+
+app.UseYafCore(BoardContext.Current.ServiceLocator);
+...
+app.MapRazorPages();
+
+if (singleSignOn)
+{
+    app.MapSingleSignOn(); // /Account/SignIn and /Account/SignInCallback
+}</code></pre>
+                </div>
+                <p>
+                    The callback signs the user in with the Identity cookie, which the forum reads. A returning user is found by
+                    the provider login; at the first login an account with the same e-mail address is linked only if the
+                    provider confirmed the address (<code>email_verified</code>), otherwise a new account is created.
+                </p>
+                <div class="alert alert-info d-flex gap-2 small mb-0">
+                    @Html.Icon("info-circle", "mt-1")
+                    <div>
+                        Logout ends the login of the application, not the one at the provider: the next login does not ask for
+                        the password again while the provider session is open. Other login handlers (SAML2, Entra ID, ...) work
+                        the same way: they sign in to <code>IdentityConstants.ExternalScheme</code> and return to the callback.
+                    </div>
                 </div>
             </section>
 

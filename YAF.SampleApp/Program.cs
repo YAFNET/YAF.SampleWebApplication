@@ -27,6 +27,7 @@ using Autofac.Extensions.DependencyInjection;
 
 using YAF.Core.Extensions;
 using YAF.RazorPages;
+using YAF.SampleApp.SingleSignOn;
 using YAF.UI.Chat;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -45,7 +46,11 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AddAreaPageRoute("Forums", "/SiteMap", "/Sitemap.xml");
 }).AddYafRazorPages(builder.Environment);
 
-builder.Services.AddYafCore(builder.Configuration, "/Forums");
+// single sign-on with an OpenID Connect provider (section "OpenIdConnect" in appsettings.json): the application
+// signs the users in with ASP.NET Core Identity, the forum uses these accounts and has no own login
+var singleSignOn = builder.AddSingleSignOn();
+
+builder.Services.AddYafCore(builder.Configuration, "/Forums", useHostIdentity: singleSignOn);
 
 // only needed for blazor
 builder.Services.AddServerSideBlazor();
@@ -65,12 +70,23 @@ else
 
 app.RegisterAutofac();
 
+if (singleSignOn)
+{
+    // the login and register pages of the forum start the login at the provider
+    app.UseSingleSignOnRedirects();
+}
+
 // adds the static files, session, anti-xss and security headers, routing, authentication, ...
 app.UseYafCore(BoardContext.Current.ServiceLocator);
 
 app.UseRobotsTxt(app.Environment);
 
 app.MapRazorPages();
+
+if (singleSignOn)
+{
+    app.MapSingleSignOn();
+}
 
 // only needed for blazor
 app.MapBlazorHub();
