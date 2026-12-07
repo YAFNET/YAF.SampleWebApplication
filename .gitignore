@@ -5,6 +5,9 @@ YAF.SampleWebApplication/package-lock.json
 YAF.SampleApp/package-lock.json
 /YAF.SampleApp/bin
 /YAF.SampleApp/obj
+/YAF.SampleApp/Plugins
+/YAF.SampleApp.Plugin/bin
+/YAF.SampleApp.Plugin/obj
 /.vs
 YAF.SampleApp.sln.GhostDoc.xml
 YAF.SampleApp/appsettings.Development.json

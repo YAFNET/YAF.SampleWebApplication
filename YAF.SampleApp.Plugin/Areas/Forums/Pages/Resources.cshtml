@@ -1,0 +1,41 @@
+@page
+@model ResourcesModel
+
+@section StyleSheets {
+    <link rel="stylesheet" href="/plugins/YAF.SampleApp.Plugin/css/resources.css" />
+}
+
+<div class="resources-page">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">@Html.Icon("book-open")Resources</h2>
+        <span class="badge text-bg-secondary">from a plugin</span>
+    </div>
+
+    <p class="text-body-secondary">
+        This page is not part of the forum: it comes from the plugin <code>YAF.SampleApp.Plugin</code>, a class library
+        in the folder <code>Plugins</code>. It inherits from <code>ForumPage</code>, so it has the layout, the
+        breadcrumb and the access checks of the forum, and the plugin adds the link to the menu.
+    </p>
+
+    <div class="row g-3">
+        @foreach (var resource in Model.Resources)
+        {
+            <div class="col-md-6 col-lg-4">
+                <a class="card resource-card h-100 text-decoration-none" href="@resource.Url" target="_blank" rel="noopener">
+                    <div class="card-body">
+                        <h3 class="h6 card-title">@Html.Icon(resource.Icon)@resource.Title</h3>
+                        <p class="card-text text-body-secondary small mb-0">@resource.Description</p>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+
+    @if (!Model.PageBoardContext.IsGuest)
+    {
+        <div class="alert alert-info mt-3 mb-0" role="status">
+            @Html.Icon("info-circle")Hello @Model.PageBoardContext.PageUser.DisplayOrUserName(), you have written
+            @Model.PageBoardContext.PageUser.NumPosts posts in @Model.PageBoardContext.BoardSettings.Name.
+        </div>
+    }
+</div>

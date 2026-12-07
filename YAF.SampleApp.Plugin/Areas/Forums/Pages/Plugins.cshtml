@@ -1,0 +1,20 @@
+@page
+@using YAF.Core.Plugins
+@model PluginsModel
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 class="h4 mb-0">@Html.Icon("puzzle-piece")Plugins</h2>
+    <span class="badge text-bg-secondary">@ForumPlugins.Plugins.Count</span>
+</div>
+
+<div class="card">
+    <ul class="list-group list-group-flush">
+        @foreach (var plugin in ForumPlugins.Plugins)
+        {
+            <li class="list-group-item">
+                <div class="fw-semibold">@plugin.Name <span class="text-body-secondary small">@plugin.Assembly.GetName().Version</span></div>
+                <div class="text-body-secondary small text-break">@plugin.Folder</div>
+            </li>
+        }
+    </ul>
+</div>

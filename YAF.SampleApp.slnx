@@ -5,4 +5,5 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="YAF.SampleApp/YAF.SampleApp.csproj" />
+  <Project Path="YAF.SampleApp.Plugin/YAF.SampleApp.Plugin.csproj" />
 </Solution>

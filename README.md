@@ -80,6 +80,7 @@ A standard ASP.NET Core application (.NET 11) with the [YAF.NET](https://www.yet
 | `Pages/GettingStarted.cshtml` | The getting started guide inside the application |
 | `Pages/Counter.razor`, `Pages/CounterPage.cshtml` | The Blazor demos |
 | `wwwroot/css/site.css` | The styles of the sample pages |
+| `../YAF.SampleApp.Plugin` | A plugin of the forum: a page, an admin page and menu links (see [Plugins](#plugins)) |
 
 The forum comes from these NuGet packages:
 
@@ -123,6 +124,21 @@ dotnet add package YAFNET.Data.Sqlite
 - **Your own pages** use `BoardContext.Current` to get the current forum user, the board settings and the services of the forum. See `Pages/Shared/_SiteHeader.cshtml` and `Pages/Index.cshtml.cs`.
 - **Forum pages**: a file at the same path as in the `YAFNET.RazorPages` package replaces the one of the package, as `Areas/Forums/Pages/Shared/_Layout.cshtml` does. Start from the [original of the same version](https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YAFNET.UI/YAFNET.RazorPages/Areas/Forums/Pages).
 - **Themes**: choose a theme in *Admin › Board Settings*, or build your own with [@yafnet/theme-kit](https://www.npmjs.com/package/@yafnet/theme-kit), see [Customization](https://github.com/YAFNET/YAFNET/wiki/Customization).
+
+## Plugins
+
+`YAF.SampleApp.Plugin` is a plugin of the forum: a Razor class library the forum loads from the folder `Plugins` when it starts (another folder can be set with `BoardConfiguration:PluginsFolder`). The application does not reference it; its build copies it to `YAF.SampleApp/Plugins/YAF.SampleApp.Plugin`, and `dotnet publish` takes the folder along.
+
+| File | What it does |
+|------|--------------|
+| `Areas/Forums/Pages/Resources.cshtml(.cs)` | A page of the forum at `/Forums/Resources`: it inherits from `ForumPage`, so it has the layout, the breadcrumb and the access checks of the forum |
+| `Areas/Forums/Pages/Plugins.cshtml(.cs)` | An admin page (`IsAdminPage`, host admins only) that lists the loaded plugins |
+| `MenuItems.cs` | An `IForumMenuItemProvider`: the links in the main menu, the user menu and the host menu, it decides who sees them |
+| `wwwroot/css/resources.css` | A static file of the plugin, served at `/plugins/YAF.SampleApp.Plugin/css/resources.css` |
+
+The pages are in `Areas/Forums/Pages` because the forum runs in the area `Forums`. The overridden `Areas/Forums/Pages/Shared/_Layout.cshtml` shows the links of the plugins in its navigation with `@Html.PluginMenu(ForumMenu.Main)`; the user menu and the host menu of the package show them by themselves.
+
+A plugin of your own: a Razor class library (`Microsoft.NET.Sdk.Razor`, `AddRazorSupportForMvc`) with a reference to the `YAFNET.Web` package of the same version as the forum. Put its build output into its own folder in `Plugins` and restart the application. See [Plugins](https://github.com/YAFNET/YAFNET#plugins-custom-pages-and-menu-links) in the YAF.NET readme.
 
 ## Updating YAF.NET
 

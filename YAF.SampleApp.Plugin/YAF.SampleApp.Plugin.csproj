@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    A plugin of the forum: a Razor class library the forum loads from its Plugins folder when it starts.
+    The build copies it into ..\YAF.SampleApp\Plugins\YAF.SampleApp.Plugin, the sample application does not reference it.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <!-- the static files are copied with the plugin (wwwroot), the forum serves them at /plugins/YAF.SampleApp.Plugin/ -->
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <PluginFolder>$(MSBuildThisFileDirectory)..\YAF.SampleApp\Plugins\$(AssemblyName)\</PluginFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- the version of the forum; the forum assemblies are not copied with the plugin, the forum has them -->
+    <PackageReference Include="YAFNET.Web" Version="4.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="wwwroot\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CopyToPluginsFolder" AfterTargets="Build">
+    <ItemGroup>
+      <PluginFiles Include="$(OutDir)**\*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(PluginFiles)"
+          DestinationFiles="@(PluginFiles->'$(PluginFolder)%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

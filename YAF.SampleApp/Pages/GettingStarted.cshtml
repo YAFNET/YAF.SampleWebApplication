@@ -34,6 +34,7 @@
                     <a class="nav-link" asp-page="/GettingStarted" asp-fragment="settings">appsettings.json</a>
                     <a class="nav-link" asp-page="/GettingStarted" asp-fragment="your-pages">The forum in your pages</a>
                     <a class="nav-link" asp-page="/GettingStarted" asp-fragment="customize">Layout and themes</a>
+                    <a class="nav-link" asp-page="/GettingStarted" asp-fragment="plugins">Plugins</a>
                     <a class="nav-link" asp-page="/GettingStarted" asp-fragment="databases">Other databases</a>
                     <a class="nav-link" asp-page="/GettingStarted" asp-fragment="single-sign-on">Single sign-on</a>
                     <a class="nav-link" asp-page="/GettingStarted" asp-fragment="next">Next steps</a>
@@ -339,6 +340,57 @@ else
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section id="plugins" class="mb-5">
+                <h2 class="h3 mb-3">Plugins</h2>
+                <p>
+                    A plugin adds pages and menu links to the forum without changing it: a Razor class library in the folder
+                    <code>Plugins</code> that the forum loads when it starts. The project <code>YAF.SampleApp.Plugin</code>
+                    is one, its build copies it to <code>YAF.SampleApp/Plugins/YAF.SampleApp.Plugin</code>.
+                    Open <a asp-area="Forums" asp-page="/Resources">Resources</a> in the forum menu: that page comes from the plugin.
+                </p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <div class="card site-card h-100">
+                            <div class="card-body">
+                                <span class="site-card-icon bg-primary-subtle text-primary-emphasis mb-3">@Html.Icon("file-code")</span>
+                                <h3 class="h6">Pages</h3>
+                                <p class="small text-body-secondary mb-0">
+                                    A page inherits from <code>ForumPage</code> and gets the layout, the breadcrumb and the access
+                                    checks of the forum (<code>IsRegisteredPage</code> for members, <code>IsAdminPage</code> for
+                                    host admins). The pages are in <code>Areas/Forums/Pages</code>, the area of the forum.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card site-card h-100">
+                            <div class="card-body">
+                                <span class="site-card-icon bg-info-subtle text-info-emphasis mb-3">@Html.Icon("puzzle-piece")</span>
+                                <h3 class="h6">Menu links</h3>
+                                <p class="small text-body-secondary mb-0">
+                                    A class that implements <code>IForumMenuItemProvider</code> adds links to the main menu, the
+                                    user menu and the host menu; it is asked on every page and decides who sees a link. The static
+                                    files of the plugin (<code>wwwroot</code>) are served at <code>/plugins/{name}/</code>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="site-code">
+                    <div class="site-code-title">@Html.Icon("file-code") YAF.SampleApp.Plugin/MenuItems.cs</div>
+<pre><code>public class MenuItems : IForumMenuItemProvider
+{
+    public IEnumerable&lt;ForumMenuItem&gt; GetMenuItems(BoardContext context)
+    {
+        yield return new ForumMenuItem
+        {
+            Menu = ForumMenu.Main, Text = "Resources", Page = "/Resources", Icon = "book-open"
+        };
+    }
+}</code></pre>
                 </div>
             </section>
 

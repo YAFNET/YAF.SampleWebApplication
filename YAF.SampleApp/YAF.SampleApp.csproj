@@ -7,14 +7,16 @@
 	  <TypeScriptJSXEmit>preserve</TypeScriptJSXEmit>
 	  <CompressionEnabled>false</CompressionEnabled>
 	  <Version>4.1.1</Version>
+	  <!-- the plugins are loaded by the forum, they are no part of the application -->
+	  <DefaultItemExcludes>$(DefaultItemExcludes);Plugins\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="YAFNET.Data.SqlServer" Version="4.1.1" />
-    <PackageReference Include="YAFNET.RazorPages" Version="4.1.1" />
+    <PackageReference Include="YAFNET.Data.SqlServer" Version="4.2.0" />
+    <PackageReference Include="YAFNET.RazorPages" Version="4.2.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="11.0.0" />
     <PackageReference Include="SimdLinq" Version="1.3.2" />
-    <PackageReference Include="YAFNET.UI.Chat" Version="4.1.1" />
+    <PackageReference Include="YAFNET.UI.Chat" Version="4.2.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -33,5 +35,19 @@
   <ItemGroup>
     <Folder Include="wwwroot\uploads\" />
   </ItemGroup>
+
+  <ItemGroup>
+    <!-- builds the sample plugin first, it copies itself into the folder Plugins; not referenced, the forum loads it from there -->
+    <ProjectReference Include="..\YAF.SampleApp.Plugin\YAF.SampleApp.Plugin.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- the plugins are published with the application -->
+  <Target Name="PublishPlugins" AfterTargets="Publish">
+    <ItemGroup>
+      <PluginFiles Include="Plugins\**\*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(PluginFiles)" DestinationFiles="@(PluginFiles->'$(PublishDir)Plugins\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
 
 </Project>
