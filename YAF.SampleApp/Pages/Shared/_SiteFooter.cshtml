@@ -10,7 +10,7 @@
         <div class="row g-4">
             <div class="col-md-6">
                 <div class="d-flex align-items-center gap-2 fw-semibold mb-2">
-                    <span class="site-brand-mark site-brand-mark-sm" aria-hidden="true">@Html.Icon("comments")</span>
+                    @await Html.PartialAsync("/Pages/Shared/_YafMark.cshtml", "site-footer-mark", new ViewDataDictionary(ViewData) { ["LogoHeight"] = "1.5rem" })
                     YAF.SampleApp
                 </div>
                 <p class="text-body-secondary small mb-0">
