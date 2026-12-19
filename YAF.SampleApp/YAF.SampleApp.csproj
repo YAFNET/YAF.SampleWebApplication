@@ -6,7 +6,7 @@
 	  <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
 	  <TypeScriptJSXEmit>preserve</TypeScriptJSXEmit>
 	  <CompressionEnabled>false</CompressionEnabled>
-	  <Version>4.1.1</Version>
+	  <Version>4.2.0</Version>
 	  <!-- the plugins are loaded by the forum, they are no part of the application -->
 	  <DefaultItemExcludes>$(DefaultItemExcludes);Plugins\**</DefaultItemExcludes>
   </PropertyGroup>
@@ -14,7 +14,7 @@
   <ItemGroup>
     <PackageReference Include="YAFNET.Data.SqlServer" Version="4.2.0" />
     <PackageReference Include="YAFNET.RazorPages" Version="4.2.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="11.0.1" />
     <PackageReference Include="SimdLinq" Version="1.3.2" />
     <PackageReference Include="YAFNET.UI.Chat" Version="4.2.0" />
   </ItemGroup>
