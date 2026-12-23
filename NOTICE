@@ -1,0 +1,11 @@
+YAF.NET Sample Application
+Copyright (C) 2003-2005 Bjørnar Henden
+Copyright (C) 2006-2013 Jaben Cargman
+Copyright (C) 2014-2026 Ingo Herbote
+https://www.yetanotherforum.net/
+
+YAF.NET Sample Application is licensed under the Apache License, Version 2.0 (see LICENSE.md).
+
+The application uses the NuGet packages of YAF.NET. The third-party components
+that are part of YAF.NET are listed in its NOTICE file:
+https://github.com/YAFNET/YAFNET/blob/master/NOTICE
