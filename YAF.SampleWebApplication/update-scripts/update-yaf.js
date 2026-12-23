@@ -74,6 +74,11 @@ async function main() {
         fs.copyFileSync(errorAspx, path.join(root, 'Forum', 'error.aspx'));
     }
 
+    const notice = path.join(upgradeDir, 'NOTICE');
+    if (fs.existsSync(notice)) {
+        fs.copyFileSync(notice, path.join(root, 'Forum', 'NOTICE'));
+    }
+
     fs.rmSync(upgradeDir, { recursive: true, force: true });
     fs.rmSync(zipPath, { force: true });
 

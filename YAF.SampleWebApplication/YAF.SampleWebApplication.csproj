@@ -1127,6 +1127,7 @@
     <Content Include="Forum\languages\turkish.json" />
     <Content Include="Forum\languages\vietnam.json" />
     <Content Include="Forum\LICENSE.md" />
+    <Content Include="Forum\NOTICE" />
     <Content Include="Forum\README.md" />
     <Content Include="package.json" />
     <Content Include="Forum\Images\Avatars\SampleAvatar.webp" />

@@ -1,0 +1,13 @@
+YAF.NET Sample Web Application
+Copyright (C) 2003-2005 Bjørnar Henden
+Copyright (C) 2006-2013 Jaben Cargman
+Copyright (C) 2014-2026 Ingo Herbote
+https://www.yetanotherforum.net/
+
+YAF.NET Sample Web Application is licensed under the Apache License, Version 2.0 (see LICENSE.md).
+
+This repository contains YAF.NET 3.x (YAF.SampleWebApplication/Forum and the
+assemblies in YAF.SampleWebApplication/bin). The third-party components that are
+part of YAF.NET are listed in YAF.SampleWebApplication/Forum/NOTICE. The other
+assemblies in YAF.SampleWebApplication/bin are from NuGet packages, they stay
+under their own licenses (see the license of each package).
