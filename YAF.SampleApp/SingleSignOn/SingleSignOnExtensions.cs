@@ -96,9 +96,6 @@ public static class SingleSignOnExtensions
                     })
                 .AddDefaultTokenProviders();
 
-            // the forum store with the external logins (up to YAF.NET 4.1.1, see LoginUserStore)
-            builder.Services.AddScoped<IUserStore<AspNetUsers>, LoginUserStore>();
-
             builder.Services.ConfigureApplicationCookie(
                 options =>
                 {
