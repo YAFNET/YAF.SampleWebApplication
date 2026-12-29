@@ -1,0 +1,23 @@
+﻿@* The frame of the forum pages: the header and footer of the site around the forum. The head tag, the menu and the scripts
+   of the forum come from the package YAFNET.RazorPages with the sections, there is nothing to change after an update. *@
+
+<!DOCTYPE html>
+<html>
+<head>
+    @await RenderSectionAsync("HeaderContent", required: false)
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body id="YafBody" class="site d-flex flex-column min-vh-100">
+    @await Html.PartialAsync("~/Pages/Shared/_SiteHeader.cshtml")
+
+    <div class="flex-grow-1">
+        <div class="container-xxl site-forum">
+            @RenderBody()
+        </div>
+    </div>
+
+    @await Html.PartialAsync("~/Pages/Shared/_SiteFooter.cshtml")
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

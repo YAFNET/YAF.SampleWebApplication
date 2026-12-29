@@ -147,11 +147,11 @@ dotnet run</code></pre>
                                 <td>Header and footer of all pages, also of the forum and the chat. The header shows the login state of the forum.</td>
                             </tr>
                             <tr>
-                                <td><code>Areas/Forums/Pages/Shared/_Layout.cshtml</code></td>
-                                <td>Replaces the layout of the forum from the package: the site header around the forum navigation.</td>
+                                <td><code>Areas/Forums/Pages/Shared/_SiteLayout.cshtml</code></td>
+                                <td>The frame of the forum pages: the header and footer of the site around the forum. Everything else comes from the package.</td>
                             </tr>
                             <tr>
-                                <td><code>Areas/Chat/Pages/Shared/_Layout.cshtml</code></td>
+                                <td><code>Areas/Chat/Pages/Shared/_SiteLayout.cshtml</code></td>
                                 <td>The same for the chat page of <code>YAFNET.UI.Chat</code>.</td>
                             </tr>
                             <tr>
@@ -317,9 +317,9 @@ else
                                 <h3 class="h6">Override any forum file</h3>
                                 <p class="small text-body-secondary mb-0">
                                     A file at the same path as in the <code>YAFNET.RazorPages</code> package replaces the one of
-                                    the package. That is how <code>Areas/Forums/Pages/Shared/_Layout.cshtml</code> puts the site
-                                    header around the forum. Copy the original from the
-                                    <a href="https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YAFNET.UI/YAFNET.RazorPages/Areas/Forums/Pages">source</a>
+                                    the package. That is how <code>Areas/Forums/Pages/Shared/_SiteLayout.cshtml</code> puts the site
+                                    header around the forum, there is nothing to change after an update. For other files copy the original from the
+                                    <a href="https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YetAnotherForum.NET/Pages">source</a>
                                     of the same version and change it; after an update compare your copy with the new original.
                                 </p>
                             </div>

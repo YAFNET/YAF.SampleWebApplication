@@ -74,8 +74,9 @@ A standard ASP.NET Core application (.NET 11) with the [YAF.NET](https://www.yet
 | `appsettings.json` | Connection string, mail server and the `BoardConfiguration` of the forum (`Area` and `StaticFilesRoot` put the forum at `/Forums`) |
 | `Pages/Shared/_Layout.cshtml` | The layout of your own pages, with the theme of the forum |
 | `Pages/Shared/_SiteHeader.cshtml`, `_SiteFooter.cshtml` | Header and footer of all pages, also of the forum and the chat |
-| `Areas/Forums/Pages/Shared/_Layout.cshtml` | Replaces the forum layout of the package: the site header around the forum navigation |
-| `Areas/Chat/Pages/Shared/_Layout.cshtml` | The same for the chat page |
+| `Areas/Forums/Pages/Shared/_SiteLayout.cshtml` | The frame of the forum pages: the header and footer of the site around the forum. The head tag, the menu and the scripts of the forum come from the package |
+| `Areas/Forums/Pages/Shared/_NavbarThemeMode.cshtml` | Empty, hides the light/dark switch in the menu of the forum (the site header has it) |
+| `Areas/Chat/Pages/Shared/_SiteLayout.cshtml` | The same for the chat page |
 | `Pages/Index.cshtml(.cs)` | The home page, reads statistics and the latest topics from the forum |
 | `Pages/GettingStarted.cshtml` | The getting started guide inside the application |
 | `Pages/Counter.razor`, `Pages/CounterPage.cshtml` | The Blazor demos |
@@ -122,7 +123,7 @@ dotnet add package YAFNET.Data.Sqlite
 ## Customizing
 
 - **Your own pages** use `BoardContext.Current` to get the current forum user, the board settings and the services of the forum. See `Pages/Shared/_SiteHeader.cshtml` and `Pages/Index.cshtml.cs`.
-- **Forum pages**: a file at the same path as in the `YAFNET.RazorPages` package replaces the one of the package, as `Areas/Forums/Pages/Shared/_Layout.cshtml` does. Start from the [original of the same version](https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YAFNET.UI/YAFNET.RazorPages/Areas/Forums/Pages).
+- **Forum pages**: a file at the same path as in the `YAFNET.RazorPages` package replaces the one of the package, as `Areas/Forums/Pages/Shared/_SiteLayout.cshtml` does (see [Show the forum in the layout of your site](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application#step-5-show-the-forum-in-the-layout-of-your-site)). For other files start from the [original of the same version](https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YetAnotherForum.NET/Pages).
 - **Themes**: choose a theme in *Admin › Board Settings*, or build your own with [@yafnet/theme-kit](https://www.npmjs.com/package/@yafnet/theme-kit), see [Customization](https://github.com/YAFNET/YAFNET/wiki/Customization).
 
 ## Plugins
@@ -136,14 +137,14 @@ dotnet add package YAFNET.Data.Sqlite
 | `MenuItems.cs` | An `IForumMenuItemProvider`: the links in the main menu, the user menu and the host menu, it decides who sees them |
 | `wwwroot/css/resources.css` | A static file of the plugin, served at `/plugins/YAF.SampleApp.Plugin/css/resources.css` |
 
-The pages are in `Areas/Forums/Pages` because the forum runs in the area `Forums`. The overridden `Areas/Forums/Pages/Shared/_Layout.cshtml` shows the links of the plugins in its navigation with `@Html.PluginMenu(ForumMenu.Main)`; the user menu and the host menu of the package show them by themselves.
+The pages are in `Areas/Forums/Pages` because the forum runs in the area `Forums`. The menus of the forum show the links of the plugins by themselves.
 
 A plugin of your own: a Razor class library (`Microsoft.NET.Sdk.Razor`, `AddRazorSupportForMvc`) with a reference to the `YAFNET.Web` package of the same version as the forum. Put its build output into its own folder in `Plugins` and restart the application. See [Plugins](https://github.com/YAFNET/YAFNET#plugins-custom-pages-and-menu-links) in the YAF.NET readme.
 
 ## Updating YAF.NET
 
 1. Update the `YAFNET.*` packages to the same new version (all of them together).
-2. Compare the files you have overridden (e.g. `Areas/Forums/Pages/Shared/_Layout.cshtml`) with the originals of the new version and take over their changes.
+2. If you have overridden other files of the forum, compare them with the originals of the new version and take over their changes. `_SiteLayout.cshtml` does not have to be changed.
 3. Start the application: the first request upgrades the database automatically. Back up the database first.
 
 See [Upgrade YAF.NET v4.x.x](https://github.com/YAFNET/YAFNET/wiki/Upgrade-YAF.NET-v4.x.x) for details.
