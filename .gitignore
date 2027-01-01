@@ -12,3 +12,4 @@ YAF.SampleApp/package-lock.json
 YAF.SampleApp.sln.GhostDoc.xml
 YAF.SampleApp/appsettings.Development.json
 /YAF.SampleApp/wwwroot/Search_Data
+/YAF.SampleApp/App_Data/Search_Data
