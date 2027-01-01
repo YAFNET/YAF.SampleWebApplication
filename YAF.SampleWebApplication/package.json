@@ -1,6 +1,6 @@
 {
     "name": "yaf.samplewebapplication",
-    "version": "3.2.22",
+    "version": "3.2.23",
     "description": "This Application is a Standard Visual Studio Sample ASP.NET Application, including YAF.NET integrated as Control on a Page.",
     "repository": {
         "type": "git",
@@ -14,7 +14,6 @@
     "homepage": "https://github.com/YAFNET/YAF.SampleWebApplication#readme",
     "scripts": {
         "updateYAF": "node update-scripts/update-yaf.js",
-        "copyDebug": "node update-scripts/copy-debug.js",
-        "updatePackages": "set npm_config_allow_scripts=&& npm-check -y"
+        "copyDebug": "node update-scripts/copy-debug.js"
     }
 }

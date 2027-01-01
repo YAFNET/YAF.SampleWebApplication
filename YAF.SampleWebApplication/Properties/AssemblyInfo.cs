@@ -1,7 +1,7 @@
 ﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
- * Copyright (C) 2014-2026 Ingo Herbote
+ * Copyright (c) 2026-2027 Ingo Herbote
  * https://www.yetanotherforum.net/
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,5 +51,5 @@ using System.Runtime.InteropServices;
 //
 // You can specify all the values or you can default the Revision and Build Numbers
 // by using the '*' as shown below:
-[assembly: AssemblyVersion("3.2.22.00")]
-[assembly: AssemblyFileVersion("3.2.22.00")]
+[assembly: AssemblyVersion("3.2.23.00")]
+[assembly: AssemblyFileVersion("3.2.23.00")]
