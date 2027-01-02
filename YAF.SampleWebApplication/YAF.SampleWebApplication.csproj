@@ -112,14 +112,6 @@
     <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
     </Reference>
-    <Reference Include="WebGrease">
-      <Private>True</Private>
-      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
-    </Reference>
-    <Reference Include="Antlr3.Runtime">
-      <Private>True</Private>
-      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
-    </Reference>
     <Reference Include="YAF">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\YAF.dll</HintPath>
@@ -833,7 +825,6 @@
     <Content Include="Forum\Controls\EditUsersSettings.ascx" />
     <Content Include="Forum\Controls\EditUsersSignature.ascx" />
     <Content Include="Forum\Controls\EditUsersSuspend.ascx" />
-    <Content Include="Forum\Controls\EmailDigest.ascx" />
     <Content Include="Forum\Controls\ForumIconLegend.ascx" />
     <Content Include="Forum\Controls\ForumLastPost.ascx" />
     <Content Include="Forum\Controls\ForumList.ascx" />
@@ -940,7 +931,6 @@
     <Content Include="Forum\Pages\Admin\SpamWords.ascx" />
     <Content Include="Forum\Pages\Admin\Tags.ascx" />
     <Content Include="Forum\Pages\Admin\TaskManager.ascx" />
-    <Content Include="Forum\Pages\Admin\TestData.ascx" />
     <Content Include="Forum\Pages\Admin\Users.ascx" />
     <Content Include="Forum\Pages\Admin\Version.ascx" />
     <Content Include="Forum\Pages\Album.ascx" />
